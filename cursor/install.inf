@@ -1,0 +1,42 @@
+; yamause cursor scheme installer
+; Right-click this file -> "Install" (Windows 11: "Show more options" -> "Install").
+; Then choose "yamause" in Mouse Properties -> Pointers -> Scheme, and click OK.
+
+[Version]
+Signature = "$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg, Wreg
+
+[DefaultUninstall]
+DelFiles  = Scheme.Cur
+DelReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+
+[Scheme.Cur]
+%pointer%
+%link%
+%busy%
+%working%
+%unavailable%
+
+; Order: Arrow, Help, AppStarting, Wait, Crosshair, IBeam, NWPen, No,
+;        SizeNS, SizeWE, SizeNWSE, SizeNESW, SizeAll, UpArrow, Hand
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",0x00020000,"%10%\%CUR_DIR%\%pointer%,,%10%\%CUR_DIR%\%working%,%10%\%CUR_DIR%\%busy%,,,,%10%\%CUR_DIR%\%unavailable%,,,,,,,%10%\%CUR_DIR%\%link%"
+
+; Open Mouse Properties (Pointers tab) after install
+[Wreg]
+HKLM,"Software\Microsoft\Windows\CurrentVersion\Runonce\Setup\","",,"rundll32.exe shell32.dll,Control_RunDLL main.cpl @0,1"
+
+[Strings]
+CUR_DIR     = "Cursors\yamause"
+SCHEME_NAME = "yamause"
+pointer     = "yamause_pointer.ani"
+link        = "yamause_link.ani"
+busy        = "yamause_busy.ani"
+working     = "yamause_working.ani"
+unavailable = "yamause_unavailable.ani"
